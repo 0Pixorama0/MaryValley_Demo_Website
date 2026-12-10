@@ -1,5 +1,15 @@
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Motion plays by default; the footer switch turns it off and remembers the choice
+  const reduce = document.documentElement.classList.contains('calm');
+  const mt = document.querySelector('.motion-toggle');
+  if (mt) {
+    mt.textContent = reduce ? 'Play motion' : 'Pause motion';
+    mt.setAttribute('aria-pressed', String(reduce));
+    mt.addEventListener('click', () => {
+      try { localStorage.setItem('mv-motion', reduce ? 'on' : 'off'); } catch (e) {}
+      location.reload();
+    });
+  }
   const fine = matchMedia('(pointer: fine)').matches;
   // Phones and tablets: keep the entrances, drop the scroll-scrubbed parallax and pinning
   const lite = matchMedia('(max-width: 1080px), (pointer: coarse)').matches;

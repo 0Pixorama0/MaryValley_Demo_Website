@@ -515,11 +515,9 @@ button, input { font: inherit; color: inherit; }
 .logos--b { animation-direction: reverse; animation-duration: 56s; }
 .logo-rows:hover .logos, .logos.is-off { animation-play-state: paused; }
 @keyframes logos-run { to { translate: -50% 0; } }
-@media (prefers-reduced-motion: no-preference) {
-  .js .logos { transition: transform 1.3s cubic-bezier(.16, 1, .3, 1), opacity .9s var(--ease); }
-  .js .logo-rows:not(.is-in) .logos--a { transform: translateX(35vw); opacity: 0; }
-  .js .logo-rows:not(.is-in) .logos--b { transform: translateX(-35vw); opacity: 0; }
-}
+html.js:not(.calm) .logos { transition: transform 1.3s cubic-bezier(.16, 1, .3, 1), opacity .9s var(--ease); }
+html.js:not(.calm) .logo-rows:not(.is-in) .logos--a { transform: translateX(35vw); opacity: 0; }
+html.js:not(.calm) .logo-rows:not(.is-in) .logos--b { transform: translateX(-35vw); opacity: 0; }
 .logos li {
   position: relative; flex: none;
   width: clamp(180px, 19vw, 290px); aspect-ratio: 16 / 10;
@@ -553,23 +551,19 @@ button, input { font: inherit; color: inherit; }
 .magnet { transition: transform .25s var(--ease), background-color .18s var(--ease), translate .35s var(--ease); }
 
 /* ---------- entrances ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .js .rv:not(.in) { opacity: 0; }
-  .js .rv.in { animation: rise .55s var(--ease) both; animation-delay: calc(var(--d, 0) * 55ms); }
-  .js .slip.rv.in { animation-name: rise-slip; }
-  .js .hero .rv.in { animation-duration: .9s; }
-}
+html.js:not(.calm) .rv:not(.in) { opacity: 0; }
+html.js:not(.calm) .rv.in { animation: rise .55s var(--ease) both; animation-delay: calc(var(--d, 0) * 55ms); }
+html.js:not(.calm) .slip.rv.in { animation-name: rise-slip; }
+html.js:not(.calm) .hero .rv.in { animation-duration: .9s; }
 @keyframes rise { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
 @keyframes rise-slip { from { opacity: 0; translate: 0 90px; } to { opacity: 1; translate: 0 0; } }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; }
-  .track { animation: none; }
-  .opener__frame { clip-path: none; }
-  .opener__frame img, .vcard__img img, .intro__pics img { scale: 1; }
-  .ribbon__row { flex-wrap: wrap; width: auto; }
-}
+html.calm { scroll-behavior: auto; }
+html.calm *, html.calm *::before, html.calm *::after { animation: none !important; transition-duration: 0s !important; }
+html.calm .track { animation: none; }
+html.calm .opener__frame { clip-path: none; }
+html.calm .opener__frame img, html.calm .vcard__img img, html.calm .intro__pics img { scale: 1; }
+html.calm .ribbon__row { flex-wrap: wrap; width: auto; }
 
 /* ---------- tablet ---------- */
 @media (max-width: 1080px) {
@@ -706,25 +700,28 @@ button, input { font: inherit; color: inherit; }
   a, button, summary, label { -webkit-tap-highlight-color: transparent; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .logos { animation: none; width: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding-inline: var(--m); }
-  .logos li { width: auto; }
-  .logos li[aria-hidden="true"] { display: none; }
-  .logos--b { display: none; }
-}
-@media (prefers-reduced-motion: reduce) and (max-width: 680px) {
-  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.calm .logos { animation: none; width: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding-inline: var(--m); }
+html.calm .logos li { width: auto; }
+html.calm .logos li[aria-hidden="true"] { display: none; }
+html.calm .logos--b { display: none; }
+@media (max-width: 680px) {
+  html.calm .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* reduced motion on a wide screen: no pinned side-scroll, so the valley photos wrap into a grid */
-@media (prefers-reduced-motion: reduce) and (min-width: 681px) {
-  .valley__pin { height: auto; display: block; overflow: visible; padding: var(--sec) 0; }
-  .valley__track { width: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 40px var(--gap); }
-  .valley__intro { grid-column: 1 / -1; width: auto; max-width: 44rem; padding: 0; }
-  .vcard, .vcard--tall, .vcard--sq { width: auto; }
-  .vcard img, .vcard--tall img, .vcard--sq img { height: auto; aspect-ratio: 4 / 3; }
-  .valley__hint { display: none; }
+@media (min-width: 681px) {
+  html.calm .valley__pin { height: auto; display: block; overflow: visible; padding: var(--sec) 0; }
+  html.calm .valley__track { width: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 40px var(--gap); }
+  html.calm .valley__intro { grid-column: 1 / -1; width: auto; max-width: 44rem; padding: 0; }
+  html.calm .vcard, html.calm .vcard--tall, html.calm .vcard--sq { width: auto; }
+  html.calm .vcard img, html.calm .vcard--tall img, html.calm .vcard--sq img { height: auto; aspect-ratio: 4 / 3; }
+  html.calm .valley__hint { display: none; }
 }
-@media (prefers-reduced-motion: reduce) and (min-width: 681px) and (max-width: 1080px) {
-  .valley__track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 681px) and (max-width: 1080px) {
+  html.calm .valley__track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* motion switch in the footer */
+.motion-toggle { margin-top: 24px; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-size: var(--step-small); cursor: pointer; }
+.motion-toggle:hover { background: var(--white); color: var(--black); }
+.motion-toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
