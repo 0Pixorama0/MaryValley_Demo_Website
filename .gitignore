@@ -1,0 +1,7 @@
+# inspector screenshots and reports
+.taste-skill/
+# full-size originals the page does not load
+img/src/
+# downloaded originals of the credited valley photos; credits stay
+assets/*
+!assets/credits.json
