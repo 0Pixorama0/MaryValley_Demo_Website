@@ -707,6 +707,24 @@ button, input { font: inherit; color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logos { animation: none; width: auto; flex-wrap: wrap; padding-inline: var(--m); }
+  .logos { animation: none; width: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding-inline: var(--m); }
+  .logos li { width: auto; }
+  .logos li[aria-hidden="true"] { display: none; }
   .logos--b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 680px) {
+  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* reduced motion on a wide screen: no pinned side-scroll, so the valley photos wrap into a grid */
+@media (prefers-reduced-motion: reduce) and (min-width: 681px) {
+  .valley__pin { height: auto; display: block; overflow: visible; padding: var(--sec) 0; }
+  .valley__track { width: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 40px var(--gap); }
+  .valley__intro { grid-column: 1 / -1; width: auto; max-width: 44rem; padding: 0; }
+  .vcard, .vcard--tall, .vcard--sq { width: auto; }
+  .vcard img, .vcard--tall img, .vcard--sq img { height: auto; aspect-ratio: 4 / 3; }
+  .valley__hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 681px) and (max-width: 1080px) {
+  .valley__track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
